@@ -1,0 +1,6 @@
+quickshell-git
+caelestia-shell
+caelestia-cli
+waywallen
+waywallen-display
+open-wallpaper-engine

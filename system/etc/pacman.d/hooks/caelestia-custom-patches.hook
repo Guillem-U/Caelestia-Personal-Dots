@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Upgrade
+Operation = Install
+Type = Package
+Target = caelestia-shell
+
+[Action]
+Description = Reapplying custom Caelestia QML patches...
+When = PostTransaction
+Exec = /usr/bin/python3 /home/guillem/.config/hypr/scripts/apply_caelestia_patches.py

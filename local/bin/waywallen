@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Ensure waywallen and its child waywallen-layer-shell see the Hyprland JSON shim
+export PATH="$HOME/.local/share/waywallen-bin:$PATH"
+exec /usr/bin/waywallen "$@"

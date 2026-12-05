@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Shim for waywallen-layer-shell: Hyprland >= 0.57 omits numeric `id` on special workspaces,
+# which breaks waywallen_layer_shell's JSON deserializer. Fill missing `id` with -99.
+args=" $* "
+if [[ "$args" == *" -j "* && ( "$args" == *" clients "* || "$args" == *" workspaces "* || "$args" == *" monitors "* ) ]]; then
+    /usr/bin/hyprctl "$@" | jq -c '
+        if type == "array" then
+            map(
+                (if (has("workspace") and (.workspace | type == "object") and (.workspace | has("id") | not)) then
+                    .workspace.id = -99
+                else
+                    .
+                end)
+                |
+                (if (has("specialWorkspace") and (.specialWorkspace | type == "object") and (.specialWorkspace | has("id") | not)) then
+                    .specialWorkspace.id = -99
+                else
+                    .
+                end)
+                |
+                (if (has("id") | not) then
+                    .id = -99
+                else
+                    .
+                end)
+            )
+        else
+            .
+        end
+    '
+    exit "${PIPESTATUS[0]}"
+fi
+
+exec /usr/bin/hyprctl "$@"

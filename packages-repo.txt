@@ -1,0 +1,13 @@
+hyprland
+kitty
+rofi
+easyeffects
+pavucontrol
+blueman
+cliphist
+wl-clipboard
+jq
+python
+ffmpeg
+libnotify
+pipewire-pulse

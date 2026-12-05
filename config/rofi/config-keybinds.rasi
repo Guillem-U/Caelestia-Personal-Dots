@@ -1,0 +1,94 @@
+/* Caelestia Minimalist Keybinds Theme */
+@import "~/.config/rofi/caelestia-colors.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+    fullscreen: false;
+    width: 620px;
+    border: 1px solid;
+    border-radius: 16px;
+    border-color: @caelestia-outline;
+    background-color: @caelestia-bg;
+}
+
+mainbox {
+    spacing: 10px;
+    padding: 16px;
+    background-color: transparent;
+    children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+    spacing: 8px;
+    padding: 8px 14px;
+    border: 1px solid;
+    border-radius: 12px;
+    border-color: @caelestia-outline;
+    background-color: @caelestia-surface;
+    text-color: @caelestia-text;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @caelestia-primary;
+    vertical-align: 0.5;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @caelestia-text;
+    cursor: text;
+    placeholder: "Buscar atajo de teclado...";
+    placeholder-color: @caelestia-muted;
+    vertical-align: 0.5;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    cycle: true;
+    dynamic: true;
+    scrollbar: false;
+    fixed-height: false;
+    spacing: 5px;
+    background-color: transparent;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    text-color: @caelestia-text;
+    cursor: pointer;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @caelestia-text;
+}
+
+element alternate.normal {
+    background-color: transparent;
+    text-color: @caelestia-text;
+}
+
+element selected.normal {
+    background-color: @caelestia-primary-alpha;
+    border-color: @caelestia-primary-dim;
+    text-color: @caelestia-primary;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    cursor: inherit;
+    vertical-align: 0.5;
+}

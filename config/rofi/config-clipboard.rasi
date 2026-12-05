@@ -1,0 +1,136 @@
+/* Caelestia Minimalist Clipboard Theme */
+@import "~/.config/rofi/caelestia-colors.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+window {
+    transparency: "real";
+    location: center;
+    anchor: center;
+    fullscreen: false;
+    width: 480px;
+    x-offset: 0px;
+    y-offset: 0px;
+
+    enabled: true;
+    margin: 0px;
+    padding: 0px;
+    border: 1px solid;
+    border-radius: 16px;
+    border-color: @caelestia-outline;
+    background-color: @caelestia-bg;
+    cursor: "default";
+}
+
+mainbox {
+    enabled: true;
+    spacing: 10px;
+    margin: 0px;
+    padding: 16px;
+    background-color: transparent;
+    children: [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    enabled: true;
+    spacing: 8px;
+    margin: 0px;
+    padding: 8px 14px;
+    border: 1px solid;
+    border-radius: 12px;
+    border-color: @caelestia-outline;
+    background-color: @caelestia-surface;
+    text-color: @caelestia-text;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    enabled: true;
+    background-color: transparent;
+    text-color: @caelestia-primary;
+    vertical-align: 0.5;
+}
+
+entry {
+    enabled: true;
+    background-color: transparent;
+    text-color: @caelestia-text;
+    cursor: text;
+    placeholder: "Buscar en portapapeles...";
+    placeholder-color: @caelestia-muted;
+    vertical-align: 0.5;
+}
+
+message {
+    enabled: true;
+    margin: 2px 0px 0px 0px;
+    padding: 4px 8px;
+    background-color: transparent;
+    text-color: @caelestia-muted;
+}
+
+textbox {
+    background-color: transparent;
+    text-color: @caelestia-muted;
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
+    font: "inherit 9";
+}
+
+listview {
+    enabled: true;
+    columns: 1;
+    lines: 7;
+    cycle: true;
+    dynamic: true;
+    scrollbar: false;
+    layout: vertical;
+    reverse: false;
+    fixed-height: false;
+    fixed-columns: true;
+    
+    spacing: 5px;
+    margin: 0px;
+    padding: 0px;
+    background-color: transparent;
+}
+
+element {
+    enabled: true;
+    spacing: 10px;
+    margin: 0px;
+    padding: 8px 12px;
+    border: 1px solid;
+    border-radius: 10px;
+    border-color: transparent;
+    background-color: transparent;
+    text-color: @caelestia-text;
+    cursor: pointer;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @caelestia-text;
+}
+
+element alternate.normal {
+    background-color: transparent;
+    text-color: @caelestia-text;
+}
+
+element selected.normal {
+    background-color: @caelestia-primary-alpha;
+    border-color: @caelestia-primary-dim;
+    text-color: @caelestia-primary;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    highlight: inherit;
+    cursor: inherit;
+    vertical-align: 0.5;
+    horizontal-align: 0.0;
+}

@@ -1,18 +1,10 @@
-# Inspiration and reference dotfiles
-inspirationDots/
-dots/
-
-# Python cache
 __pycache__/
 *.pyc
-
-# Temporary and cache files
-*.log
-*.tmp
-*~
+*.pyo
 .DS_Store
-
-# Wallpaper caches and runtime binaries
-wallpaper_effects/.wallpaper_current
-wallpaper_effects/.wallpaper_modified
-.cache/
+*.bak
+*.swp
+config/hypr/scheme/current.lua
+config/hypr/wallpaper_effects/
+config/caelestia/custom_qml_backup/
+config/rofi/.current_wallpaper

@@ -1,0 +1,12 @@
+/* Caelestia Dynamic Palette for Rofi (Auto-generated) */
+* {
+    caelestia-bg:            rgba(255, 248, 246, 0.85);
+    caelestia-surface:       rgba(254, 233, 227, 0.88);
+    caelestia-surface-high:  rgba(246, 221, 214, 0.65);
+    caelestia-primary:       #8b4f3b;
+    caelestia-primary-alpha: rgba(139, 79, 59, 0.22);
+    caelestia-primary-dim:   rgba(139, 79, 59, 0.4);
+    caelestia-text:          #3e2f2b;
+    caelestia-muted:         #6d5b56;
+    caelestia-outline:       rgba(138, 118, 113, 0.25);
+}

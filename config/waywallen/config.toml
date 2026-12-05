@@ -1,0 +1,125 @@
+[global]
+last_wallpaper = "635"
+queue_mode = "sequential"
+rotation_secs = 0
+audio_fade_ms = 500
+mute_when_other_audio = false
+audio_capture_enabled = true
+manual_muted = false
+wallpaper_filter_json = '{"filters":[],"filter_logics":[]}'
+wallpaper_sorts = []
+wallpaper_skip_types = ["image"]
+wallpaper_filter_tags = []
+wallpaper_skip_content_ratings = []
+wallpaper_hidden_filter = "include"
+wallpaper_hidden_library_ids = []
+plugin_update_notifications = true
+duplicate_renderers_for_same_wallpaper = false
+pointer_forwarding_enabled = true
+autostart_enabled = false
+hide_tray_icon = false
+debug_logging_enabled = false
+
+[global.renderer]
+enable_audio = true
+volume = 100
+audio_output = ""
+
+[global.layout]
+fillmode = "preserve_aspect_crop"
+align = "center"
+rotation = "normal"
+
+[global.layout.location]
+x = 50
+y = 50
+
+[global.auto_replay]
+any_window_scope = "current_display"
+focused_scope = "current_display"
+maximized_scope = "current_display"
+fullscreen_scope = "current_display"
+any_window = "pause"
+focused = "none"
+maximized = "none"
+fullscreen = "pause"
+session_locked = "stop"
+session_inactive = "stop"
+gamemode = "none"
+on_battery = "none"
+resume_delay_ms = 250
+
+[global.auto_replay.window_exclusions]
+application_ids = []
+titles = []
+application_id_patterns = []
+title_patterns = []
+
+[global.pause_effect]
+kind = "none"
+
+[global.pause_effect.blur]
+radius = 30
+
+[global.transition]
+kind = "none"
+duration_ms = 500
+angle = 0
+
+[global.transition.origin]
+x = 50
+y = 50
+
+[plugin.waywallen-gltf]
+resolution = "-2"
+custom_extent = "1080"
+render_node = ""
+animation = "0"
+fps = "30"
+fxaa = "auto"
+loop = "true"
+exposure = "1"
+
+[plugin.waywallen-image]
+fps = "30"
+custom_extent = "1080"
+render_node = ""
+resolution = "-2"
+
+[plugin.wescene-renderer]
+volume = "100"
+resolution = "-2"
+render_node = ""
+fps = "30"
+hwdec = "auto"
+msaa = "1"
+enable_audio = "true"
+custom_extent = "1080"
+
+[plugin.waywallen-video]
+volume = "100"
+render_node = ""
+loop_file = "inf"
+hwdec = "auto"
+resolution = "-2"
+enable_audio = "true"
+fps = "30"
+custom_extent = "1080"
+
+[plugin.weweb-renderer]
+render_node = ""
+custom_extent = "1080"
+enable_audio = "true"
+resolution = "-2"
+shared_texture_enabled = "true"
+remote_debugging_port = "0"
+fps = "30"
+volume = "100"
+
+[display.layer-5f0bd137e68d4cbfb763fea3cf369daf]
+last_wallpaper = "635"
+
+[display.layer-0e233b49ecb76e6f30cdecc37f08f858]
+last_wallpaper = "635"
+
+[canvas]
