@@ -432,8 +432,8 @@ local function default_config()
         music = {
             spotify = {
                 enable  = true,
-                match   = { { class = "Spotify" }, { initial_title = "Spotify" }, { initial_title = "Spotify Free" } },
-                command = { "spicetify", "watch", "-s" },
+                match   = { { class = "spotify_player" }, { initial_title = "spotify_player" } },
+                command = { "kitty", "--class", "spotify_player", "--title", "spotify_player", "-e", "spotify_player" },
                 move    = true,
             },
             feishin = { enable = true, match = { { class = "feishin" } }, move = true },

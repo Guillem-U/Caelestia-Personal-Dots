@@ -11,3 +11,4 @@ python
 ffmpeg
 libnotify
 pipewire-pulse
+spotify-player
