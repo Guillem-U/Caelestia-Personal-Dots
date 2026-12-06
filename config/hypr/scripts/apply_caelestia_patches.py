@@ -251,7 +251,7 @@ def patch_gamemode() -> str:
     if not path.exists():
         return "GameMode.qml: missing, skipped"
     src = path.read_text(encoding="utf-8")
-    if "gamemode_docker_ids" in src:
+    if "cache/gamemode_docker_ids" in src:
         return "GameMode.qml: already patched"
 
     a1 = "            setDynamicConfs();\n"
@@ -260,9 +260,13 @@ def patch_gamemode() -> str:
         return "GameMode.qml: anchors not found, skipped"
 
     s1 = '            Quickshell.execDetached(["sh", "-c", "busctl --user call org.waywallen.waywallen.Daemon /org/waywallen/waywallen/Daemon org.waywallen.waywallen.Daemon1 Quit >/dev/null 2>&1 || pkill -f \'^/usr/bin/waywallen\' >/dev/null 2>&1 || true"]);\n'
-    d1 = '            Quickshell.execDetached(["sh", "-c", "ids=$(docker ps -q 2>/dev/null); if [ -n \\"$ids\\" ]; then printf \'%s\\\\n\' \\"$ids\\" > /tmp/gamemode_docker_ids && docker stop $ids >/dev/null 2>&1; else rm -f /tmp/gamemode_docker_ids; fi"]);\n'
+    d1 = '            Quickshell.execDetached(["sh", "-c", "ids=$(docker ps -q 2>/dev/null); if [ -n \\"$ids\\" ]; then mkdir -p \\"$HOME/.cache\\" && printf \'%s\\\\n\' \\"$ids\\" > \\"$HOME/.cache/gamemode_docker_ids\\" && docker stop $ids >/dev/null 2>&1; else rm -f \\"$HOME/.cache/gamemode_docker_ids\\"; fi"]);\n'
     s2 = '            Quickshell.execDetached(["sh", "-c", "pgrep -f \'^/usr/bin/waywallen\' >/dev/null || /home/guillem/.local/bin/waywallen --no-ui"]);\n'
-    d2 = '            Quickshell.execDetached(["sh", "-c", "if [ -s /tmp/gamemode_docker_ids ]; then ids=$(cat /tmp/gamemode_docker_ids); rm -f /tmp/gamemode_docker_ids; docker start $ids >/dev/null 2>&1; fi"]);\n'
+    d2 = '            Quickshell.execDetached(["sh", "-c", "if [ -s \\"$HOME/.cache/gamemode_docker_ids\\" ]; then ids=$(cat \\"$HOME/.cache/gamemode_docker_ids\\"); rm -f \\"$HOME/.cache/gamemode_docker_ids\\"; docker start $ids >/dev/null 2>&1; fi"]);\n'
+
+    # Clean up old /tmp/gamemode_docker_ids lines if present from earlier patch
+    import re as _re
+    src = _re.sub(r'.*gamemode_docker_ids.*\n', '', src)
 
     if "org.waywallen.waywallen.Daemon" not in src:
         src = src.replace(a1, a1 + s1 + d1, 1).replace(a2, a2 + s2 + d2, 1)
