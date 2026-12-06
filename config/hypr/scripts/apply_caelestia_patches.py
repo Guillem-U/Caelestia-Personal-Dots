@@ -267,12 +267,41 @@ def patch_gamemode() -> str:
     return "GameMode.qml: patched"
 
 
+def patch_bar_wrapper() -> str:
+    path = BASE / "modules/bar/BarWrapper.qml"
+    if not path.exists():
+        return "BarWrapper.qml: missing, skipped"
+    src = path.read_text(encoding="utf-8")
+    if "effectivePersistent" in src:
+        return "BarWrapper.qml: already patched"
+
+    old_import = "import qs.utils\n"
+    new_import = "import qs.services\nimport qs.utils\n"
+    old_props = """    readonly property int exclusiveZone: !disabled && (Config.bar.persistent || screenState.bar) ? contentWidth : Config.border.thickness
+    readonly property bool shouldBeVisible: !fullscreen && !disabled && (Config.bar.persistent || screenState.bar || isHovered)"""
+    new_props = """    readonly property var monitor: Hypr.monitorFor(screen)
+    readonly property bool hasOpenWindows: (monitor?.activeWorkspace?.toplevels?.values?.length ?? 0) > 0 || (monitor?.lastIpcObject?.specialWorkspace?.name ?? "") !== ""
+    readonly property bool effectivePersistent: Config.bar.persistent && hasOpenWindows
+    readonly property int exclusiveZone: !disabled && (effectivePersistent || screenState.bar) ? contentWidth : Config.border.thickness
+    readonly property bool shouldBeVisible: !fullscreen && !disabled && (effectivePersistent || screenState.bar || isHovered)"""
+
+    if old_import not in src or old_props not in src:
+        return "BarWrapper.qml: anchors not found, skipped"
+
+    if "import qs.services\n" not in src:
+        src = src.replace(old_import, new_import, 1)
+    src = src.replace(old_props, new_props, 1)
+    path.write_text(src, encoding="utf-8")
+    return "BarWrapper.qml: patched"
+
+
 def main() -> int:
     results = [
         patch_status_icons(),
         patch_audio_qml(),
         patch_audio_popout(),
         patch_gamemode(),
+        patch_bar_wrapper(),
     ]
     for r in results:
         print(f"[caelestia-patch] {r}")
