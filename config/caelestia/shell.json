@@ -9,7 +9,7 @@
     "wallpaperEnabled": false
   },
   "bar": {
-    "persistent": true,
+    "persistent": false,
     "showOnHover": true,
     "tray": {
       "background": false,
