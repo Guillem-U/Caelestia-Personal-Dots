@@ -42,7 +42,7 @@ hl.on("hyprland.start", function()
     -- Start shell, overview, and wallpaper daemon (waywallen)
     hl.exec_cmd("caelestia shell -d")
     hl.exec_cmd("qs -c overview -d")
-    hl.exec_cmd("waywallen --no-ui")
+    hl.exec_cmd("~/.local/bin/waywallen --no-ui")
 end)
 
 -- Resizer listeners

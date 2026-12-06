@@ -22,7 +22,7 @@ hl.bind("SUPER+SHIFT+Return", hl.dsp.exec_cmd("~/.config/hypr/scripts/Droptermin
 -- hl.bind("SUPER+Tab", hl.dsp.exec_cmd("hyprctl dispatch workspace previous"))
 
 -- 7. Selección y Efectos de Fondo de Pantalla
-hl.bind("SUPER+W", hl.dsp.exec_cmd("waywallen"))
+hl.bind("SUPER+W", hl.dsp.exec_cmd("~/.local/bin/waywallen"))
 hl.bind("SUPER+SHIFT+W", hl.dsp.exec_cmd("~/.config/hypr/UserScripts/WallpaperEffects.sh"))
 hl.bind("CTRL+ALT+W", hl.dsp.exec_cmd("~/.config/hypr/UserScripts/WallpaperRandom.sh"))
 
