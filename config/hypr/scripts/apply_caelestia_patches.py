@@ -304,6 +304,75 @@ def patch_bar_wrapper() -> str:
     return "BarWrapper.qml: patched"
 
 
+def patch_notifs_qml() -> str:
+    path = BASE / "services/Notifs.qml"
+    if not path.exists():
+        return "Notifs.qml: missing, skipped"
+    src = path.read_text(encoding="utf-8")
+    if "function pruneNotifs" in src:
+        return "Notifs.qml: already patched"
+
+    anchor = "    property bool loaded\n"
+    if anchor not in src:
+        return "Notifs.qml: loaded anchor not found, skipped"
+
+    prune_code = """    property bool loaded
+
+    function pruneNotifs(): void {
+        const now = Date.now();
+        const maxAgeMs = 2 * 60 * 60 * 1000;
+        const maxCount = 15;
+        let kept = 0;
+        for (const n of root.list.slice()) {
+            if (n.closed)
+                continue;
+            const ageMs = now - (n.time instanceof Date ? n.time.getTime() : Number(n.time));
+            if (ageMs > maxAgeMs || kept >= maxCount)
+                n.close();
+            else
+                kept++;
+        }
+    }
+
+    Timer {
+        interval: 60000
+        running: true
+        repeat: true
+        onTriggered: root.pruneNotifs()
+    }
+"""
+    src = src.replace(anchor, prune_code, 1)
+
+    on_notif_anchor = "            root.list = [comp, ...root.list];\n"
+    if on_notif_anchor in src:
+        src = src.replace(on_notif_anchor, on_notif_anchor + "            Qt.callLater(root.pruneNotifs);\n", 1)
+
+    path.write_text(src, encoding="utf-8")
+    return "Notifs.qml: patched"
+
+
+def patch_notification_click() -> str:
+    path = BASE / "modules/notifications/Notification.qml"
+    if not path.exists():
+        return "Notification.qml: missing, skipped"
+    src = path.read_text(encoding="utf-8")
+    if "actions[0].invoke();\n            root.modelData.close();" in src:
+        return "Notification.qml: already patched"
+
+    anchor = """            const actions = root.modelData.actions;
+            if (actions.length === 1)
+                actions[0].invoke();"""
+    replacement = """            const actions = root.modelData.actions;
+            if (actions.length === 1)
+                actions[0].invoke();
+            root.modelData.close();"""
+    if anchor not in src:
+        return "Notification.qml: onClicked anchor not found, skipped"
+
+    path.write_text(src.replace(anchor, replacement, 1), encoding="utf-8")
+    return "Notification.qml: patched"
+
+
 def main() -> int:
     results = [
         patch_status_icons(),
@@ -311,6 +380,8 @@ def main() -> int:
         patch_audio_popout(),
         patch_gamemode(),
         patch_bar_wrapper(),
+        patch_notifs_qml(),
+        patch_notification_click(),
     ]
     for r in results:
         print(f"[caelestia-patch] {r}")

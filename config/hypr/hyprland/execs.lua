@@ -40,7 +40,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 
     -- Start shell, overview, and wallpaper daemon (waywallen)
-    hl.exec_cmd("caelestia shell -d")
+    hl.exec_cmd("rm -f ~/.local/state/caelestia/notifs.json && caelestia shell -d")
     hl.exec_cmd("qs -c overview -d")
     hl.exec_cmd("~/.local/bin/waywallen --no-ui")
 end)
