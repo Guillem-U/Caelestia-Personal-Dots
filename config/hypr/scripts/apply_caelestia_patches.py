@@ -171,6 +171,31 @@ def patch_audio_qml() -> str:
         )
         changed = True
 
+    if "function isPlaybackStream" not in src:
+        anchor = "    function getStreamName(stream: PwNode): string {"
+        playback_helpers = """    function isPlaybackStream(stream: PwNode): bool {
+        if (!stream)
+            return false;
+        const props = stream.properties || ({});
+        const isMonitor = props["stream.monitor"] === "true" || props["stream.monitor"] === true;
+        const mediaClass = props["media.class"] || "";
+        const appName = props["application.name"] || stream.name || "";
+        return !isMonitor && mediaClass !== "Stream/Input/Audio" && appName !== "PulseAudio Volume Control";
+    }
+
+    function hasPlaybackStreams(): bool {
+        for (let i = 0; i < streams.length; ++i) {
+            if (isPlaybackStream(streams[i]))
+                return true;
+        }
+        return false;
+    }
+
+    function getStreamName(stream: PwNode): string {"""
+        if anchor in src:
+            src = src.replace(anchor, playback_helpers, 1)
+            changed = True
+
     if changed:
         path.write_text(src, encoding="utf-8")
         return "Audio.qml: patched"
@@ -247,14 +272,16 @@ def patch_audio_popout() -> str:
 
 
 def patch_gamemode() -> str:
-    path = BASE / "services/GameMode.qml"
+    path = BASE / "daemons/GameMode.qml"
+    if not path.exists():
+        path = BASE / "services/GameMode.qml"
     if not path.exists():
         return "GameMode.qml: missing, skipped"
     src = path.read_text(encoding="utf-8")
     if "cache/gamemode_docker_ids" in src:
         return "GameMode.qml: already patched"
 
-    a1 = "            setDynamicConfs();\n"
+    a1 = "            root.applyGameMode();\n" if "            root.applyGameMode();\n" in src else "            setDynamicConfs();\n"
     a2 = '            Hypr.extras.message("reload");\n'
     if a1 not in src or a2 not in src:
         return "GameMode.qml: anchors not found, skipped"
@@ -264,7 +291,6 @@ def patch_gamemode() -> str:
     s2 = '            Quickshell.execDetached(["sh", "-c", "pgrep -f \'^/usr/bin/waywallen\' >/dev/null || /home/guillem/.local/bin/waywallen --no-ui"]);\n'
     d2 = '            Quickshell.execDetached(["sh", "-c", "if [ -s \\"$HOME/.cache/gamemode_docker_ids\\" ]; then ids=$(cat \\"$HOME/.cache/gamemode_docker_ids\\"); rm -f \\"$HOME/.cache/gamemode_docker_ids\\"; docker start $ids >/dev/null 2>&1; fi"]);\n'
 
-    # Clean up old /tmp/gamemode_docker_ids lines if present from earlier patch
     import re as _re
     src = _re.sub(r'.*gamemode_docker_ids.*\n', '', src)
 
@@ -273,7 +299,7 @@ def patch_gamemode() -> str:
     else:
         src = src.replace(a1 + s1, a1 + s1 + d1, 1).replace(a2 + s2, a2 + s2 + d2, 1)
     path.write_text(src, encoding="utf-8")
-    return "GameMode.qml: patched"
+    return f"{path.relative_to(BASE)}: patched"
 
 
 def patch_bar_wrapper() -> str:
